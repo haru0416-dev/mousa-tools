@@ -15,7 +15,7 @@ linux x86_64(glibc)の実行ファイルとして配る。描くときにモデ�
 今のバージョンは試作版(prerelease)。GitHub の「最新」(latest)は試作版を指さないので、バージョンを指定してインストールする。
 
 ```sh
-curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-alpha.5/install.sh | MOUSA_TOOLS_VERSION=v0.1.0-alpha.5 bash
+curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-alpha.6/install.sh | MOUSA_TOOLS_VERSION=v0.1.0-alpha.6 bash
 ```
 
 - インストール先は既定で `/home/hatch/workspace/mousa-tools`。変えるなら最後の `bash` を `bash -s -- /path/to/mousa-tools` にする。
