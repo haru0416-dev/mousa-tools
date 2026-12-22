@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # mousa-tools(図表と資料を描く道具)のリリースを、linux x86_64(glibc)の計算機に入れる。何度実行してもよい(同じ版なら展開を飛ばして点検だけ行う)。
-#   MOUSA_TOOLS_VERSION=v0.1.0-alpha.1 bash install.sh [入れる先]           # GitHub の Release から、版を指定して
+#   MOUSA_TOOLS_VERSION=v0.1.0-alpha.2 bash install.sh [入れる先]           # GitHub の Release から、版を指定して
 #   bash install.sh [入れる先]                                               # GitHub の最新の正式版から(試作版は取れない)
 #   MOUSA_TOOLS_ARCHIVE=<アーカイブ> bash install.sh [入れる先]              # 手元のアーカイブ(隣に SHA256SUMS)から
 # 配布元は既定で haru0416-dev/mousa-tools(MOUSA_TOOLS_RELEASE_REPO で変えられる)。

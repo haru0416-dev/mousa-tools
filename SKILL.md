@@ -40,6 +40,13 @@ Web の調査、URL の取得、画像の生成はこの CLI では行わない�
 
 図を slides や document に貼るとき、`media_import` で取り込んだ画像を使うときは、同じ `--output-dir` を使う(ファイル名で参照するため)。
 
+## 見た目と数字
+
+- 色は `theme` の 2 つだけ。`dark`(ココアの地)が図・カード・レポート・スライドの既定、`light`(生成りの地)が文書の既定。貼り付け先に合わせて揃える。`palette` / `accent` は受け付けるが色は変わらない。
+- 角を丸めない計器の見た目で、本文の書体は Pancake Sans(無い字は Noto Sans CJK)。
+- 数字には、利用者の資料に書いてあるときだけ、いつもの範囲(`low` / `high`)・目標(`target`)・前の値(`previous`)を添える。範囲を作らない。範囲の外か `status` を書いたときだけ「要対応」の色・言葉・印が出る。
+- 幅は 720(PNG は 2 倍)で、スマートフォンの幅でも読める。レポートを PC で見せるなら `columns: 2`(幅 1200)。
+
 ## 結果を渡す
 
 - 終了コード 0 かつ `ok: true` なら成功。
@@ -62,10 +69,13 @@ Web の調査、URL の取得、画像の生成はこの CLI では行わない�
 ## 入れる・直す
 
 ```sh
-curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-alpha.1/install.sh | MOUSA_TOOLS_VERSION=v0.1.0-alpha.1 bash
+curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-alpha.2/install.sh | MOUSA_TOOLS_VERSION=v0.1.0-alpha.2 bash
 ```
 
 `/home/hatch/workspace/mousa-tools` に入れ、足りないフォントを揃えて doctor の結果を出す。試作版は版を指定しないと取れない(`MOUSA_TOOLS_VERSION`)。入れる先を変えるなら、最後の `bash` を `bash -s -- <入れる先>` にする。手元のアーカイブから入れるなら `MOUSA_TOOLS_ARCHIVE=<アーカイブ> bash install.sh`(隣に `SHA256SUMS`)。今の版は `$F version`。
+
+- 更新: 上のコマンドの版(2 か所)を新しい版に替えて実行する。入口のパスは変わらない。前の版は `releases/` に 1 つだけ残る。
+- 戻す: 前の版を指定して同じコマンドを実行する。通信できないときは `ln -sfn releases/<前の版> /home/hatch/workspace/mousa-tools/current` で切り替える。
 
 ## 未確認
 
