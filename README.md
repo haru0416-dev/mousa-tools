@@ -3,7 +3,7 @@
 mousa-tools は、エージェントが呼んで使う道具の集まり。今入っているのは**図表と資料の道具**だけで、JSON を渡して次のものを手元で描く。
 
 - チャート、構成図、型の図(手順・比較・時系列など)、カード、予定表(PNG)
-- 統計・表・チャートを並べたレポート(PNG、縦に長ければ PDF)
+- 統計・表・チャートを並べたレポート(PNG、縦に長ければ PDF)。チャートとレポートは CSV / JSON のファイルからも描ける
 - スライド(PDF)、文章が主役の A4 の文書(PDF)
 
 linux x86_64(glibc)の実行ファイルとして配る。描くときにモデルも外部への通信も使わない。
@@ -13,7 +13,7 @@ linux x86_64(glibc)の実行ファイルとして配る。描くときにモデ�
 今の版は試作版(prerelease)。GitHub の「最新」(latest)は試作版を指さないので、版を指定して入れる。
 
 ```sh
-curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-alpha.2/install.sh | MOUSA_TOOLS_VERSION=v0.1.0-alpha.2 bash
+curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-alpha.3/install.sh | MOUSA_TOOLS_VERSION=v0.1.0-alpha.3 bash
 ```
 
 - 入れる先は既定で `/home/hatch/workspace/mousa-tools`。変えるなら最後の `bash` を `bash -s -- /path/to/mousa-tools` にする。
@@ -33,10 +33,9 @@ curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-
 
 ```sh
 T=/home/hatch/workspace/mousa-tools/bin/mousa-tools
-$T tools doctor
-$T tools list
-$T tools schema <name>
+$T tools guide chart bar          # 種類ごとの書き方と、そのまま動く見本
 $T tools call <name> --input in.json --output-dir ./mousa-tools-output
+$T tools doctor                   # 失敗したときに点検する
 ```
 
 エージェント向けの手順は [SKILL.md](SKILL.md)。
@@ -46,7 +45,7 @@ $T tools call <name> --input in.json --output-dir ./mousa-tools-output
 - 色は `theme` で選ぶ。`"dark"`(ココアの地)が図・カード・レポート・スライドの既定、`"light"`(生成りの地)が文書の既定。貼る先の背景に合わせて、chart / calendar / report は `spec.theme`、card / diagram / template / slides / document は入力の最上位の `theme` に書く。
 - 数字には、資料に書いてあるときだけ、いつもの範囲(`low` / `high`)・目標(`target`)・前の値(`previous`、呼び名は `previousLabel`)を添える(card の `stats[]`、report の stats の `items[]`)。チャートは `spec.range: {low, high}`。範囲は作らない。範囲が無い数字は前の値と比べるだけになる。
 - 「要対応」は、範囲を外れたとき、または `status: "alarm"` を書いたときだけ、色・言葉・四角の印で出る。`status: "warn"` は「注意」と三角の印。平常の数字には差し色を使わない。
-- 本文の書体は Pancake Sans(SIL Open Font License 1.1、アーカイブの `share/fonts`)。角を丸めない計器の見た目で、幅 720(PNG は 2 倍)はスマートフォンでも読める。
+- 本文の書体は Pancake Sans(SIL Open Font License 1.1、アーカイブの `share/fonts`)。角を丸めない計器の見た目で、幅 720(PNG は 2 倍)はスマートフォンでも読める。横の並びが意味を持つ sequence と swimlane だけは幅 720 を超えることがあり、字が小さくなるときは結果の `notes` に書く。
 
 ## ライセンス
 
