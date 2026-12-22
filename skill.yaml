@@ -1,0 +1,6 @@
+# Muse のカスタムスキルの記述。SKILL.md(本文だけ)と一緒に ~/workspace/custom-skills/mousa_tools/ に置く(Mousa で確かめた)。
+name: "mousa_tools"
+title: "mousa-tools: draw charts, diagrams, reports, slides and documents"
+description: "mousa-tools の図表・資料の道具。JSON を渡して、チャート・構成図・型の図・カード・予定表・レポート(PNG / PDF)・スライド(PDF)・文書(A4 の PDF)を手元で描く。モデルも外部への通信も使わない。"
+category: "Work and knowledge"
+include_in_prompt: true

@@ -13,7 +13,7 @@ linux x86_64(glibc)の実行ファイルとして配る。描くときにモデ�
 今の版は試作版(prerelease)。GitHub の「最新」(latest)は試作版を指さないので、版を指定して入れる。
 
 ```sh
-curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-alpha.3/install.sh | MOUSA_TOOLS_VERSION=v0.1.0-alpha.3 bash
+curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-alpha.4/install.sh | MOUSA_TOOLS_VERSION=v0.1.0-alpha.4 bash
 ```
 
 - 入れる先は既定で `/home/hatch/workspace/mousa-tools`。変えるなら最後の `bash` を `bash -s -- /path/to/mousa-tools` にする。

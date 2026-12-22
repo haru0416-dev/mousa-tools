@@ -1,8 +1,3 @@
----
-name: mousa-tools
-description: mousa-tools の図表・資料の道具。グラフ・構成図・型の図・カード・予定表・レポート(PNG / PDF)・スライド(PDF)・文書(A4 の PDF)を、JSON を渡して手元で描くとき。CSV / JSON のファイルからも描ける。モデルも外部への通信も使わない。
----
-
 # mousa-tools で図表と資料を描く
 
 入口は `F=/home/hatch/workspace/mousa-tools/bin/mousa-tools`(環境変数は要らない)。点検(doctor)は毎回しない。失敗したときだけ。
@@ -35,7 +30,7 @@ CSV / JSON のファイルがあれば、値を写さず `spec.data: {"file": "<
 
 ## 結果
 
-`{"ok":true,"files":[…],"summary":"…","notes":[…]}`。
+`{"ok":true,"files":[…],"summary":"…","notes":[…]}`。`summary` と `notes` は無ければ省かれる。
 
 - `files` の絶対パスを会話に添付してから「送った」と伝える。`.json`(sidecar)は添付しない。
 - `summary` はデータから作った事実。そのまま添えてよい。原因や解釈は足さない。
@@ -58,7 +53,7 @@ CSV / JSON のファイルがあれば、値を写さず `spec.data: {"file": "<
 ## 入れる・直す
 
 ```sh
-curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-alpha.3/install.sh | MOUSA_TOOLS_VERSION=v0.1.0-alpha.3 bash
+curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-alpha.4/install.sh | MOUSA_TOOLS_VERSION=v0.1.0-alpha.4 bash
 ```
 
 版は `$F version`。手元のアーカイブからなら `MOUSA_TOOLS_ARCHIVE=<アーカイブ> bash install.sh`(隣に `SHA256SUMS`)。
@@ -68,4 +63,4 @@ curl -fsSL https://github.com/haru0416-dev/mousa-tools/releases/download/v0.1.0-
 
 ## 未確認
 
-スキルの置き場所と形式、チャットに添付できる件数と大きさの上限は、まだ確かめていない(導入は sudo なし・承認の通知なしで、PNG と PDF の添付は alpha.1 で確かめた)。
+チャットに添付できる件数と大きさの上限は、まだ確かめていない。
